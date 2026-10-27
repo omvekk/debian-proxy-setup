@@ -7,7 +7,11 @@ trap 'printf "\n安装失败（第 %s 行）。查看日志：journalctl -u sing
 [[ ${EUID} == 0 ]] || fail '请用 root 运行：sudo bash install.sh'
 [[ -t 0 ]] || fail '请在 SSH 终端直接运行脚本，不要使用 curl | bash。'
 . /etc/os-release
-[[ ${ID:-} == debian && ${VERSION_ID:-} == 13 ]] || fail '本脚本仅支持 Debian 13。'
+case "${ID:-}:${VERSION_ID:-}" in
+  debian:12|debian:13|ubuntu:22.04|ubuntu:24.04) ;;
+  *) fail '本脚本支持 Debian 12/13 和 Ubuntu 22.04/24.04。' ;;
+esac
+printf '检测到系统：%s\n' "${PRETTY_NAME:-${ID} ${VERSION_ID}}"
 command -v systemctl >/dev/null || fail '需要 systemd。'
 [[ ! -e /etc/sing-box/dual.json && ! -d /root/sing-box-dual ]] || fail '检测到已有 dual 配置或导出目录，拒绝覆盖。'
 export DEBIAN_FRONTEND=noninteractive
@@ -133,8 +137,18 @@ yaml=f'''proxies:
 '''
 (out/'openclash-proxies.yaml').write_text(yaml)
 PY
-chown root:sing-box /etc/sing-box/dual.json
-chmod 0640 /etc/sing-box/dual.json
+service_user=$(systemctl show --property=User --value sing-box@dual)
+service_user=${service_user:-root}
+if [[ $service_user == root ]]; then
+  chown root:root /etc/sing-box/dual.json
+  chmod 0600 /etc/sing-box/dual.json
+else
+  id "$service_user" >/dev/null || fail "sing-box 服务用户 $service_user 不存在。"
+  service_group=$(systemctl show --property=Group --value sing-box@dual)
+  service_group=${service_group:-$(id -gn "$service_user")}
+  chown "root:$service_group" /etc/sing-box/dual.json
+  chmod 0640 /etc/sing-box/dual.json
+fi
 sing-box check -c /etc/sing-box/dual.json
 systemctl enable --now sing-box@dual
 sleep 3

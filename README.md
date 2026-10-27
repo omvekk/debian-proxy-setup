@@ -1,6 +1,6 @@
-# Debian 13 sing-box 双线路
+# Debian / Ubuntu sing-box 双线路
 
-为全新 Debian 13 VPS 安装官方稳定版 sing-box，提供 VLESS + REALITY（TCP 443）和 Hysteria2（UDP 443）。不需要自己的域名：Hysteria2 使用 Let's Encrypt 公网 IPv4 证书；REALITY 使用可访问的第三方网站作为握手目标。安装器要求官方 sing-box 1.14.0 或更新的稳定版。
+为全新 Debian 12、Debian 13、Ubuntu 22.04 LTS 或 Ubuntu 24.04 LTS（包括 24.04.1）VPS 安装官方稳定版 sing-box，提供 VLESS + REALITY（TCP 443）和 Hysteria2（UDP 443）。不需要自己的域名：Hysteria2 使用 Let's Encrypt 公网 IPv4 证书；REALITY 使用可访问的第三方网站作为握手目标。安装器要求官方 sing-box 1.14.0 或更新的稳定版、APT 和 systemd。官方文档提供通用 Debian/APT 仓库，但没有逐一列出这些发行版的认证；尚需在目标系统实机验证。
 
 ## 运行前
 

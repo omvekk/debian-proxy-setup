@@ -2,6 +2,11 @@
 
 调研日期：2026-10-28。以下以协议及项目的官方资料为依据；具体行为仍应在目标 VPS 与实际客户端版本上验证。
 
+## 系统兼容性
+
+- [sing-box 官方安装文档](https://sing-box.sagernet.org/installation/package-manager/)提供通用 Debian/APT 仓库和 systemd 管理方式，并没有对 Debian 12、Debian 13、Ubuntu 22.04、Ubuntu 24.04 逐一作兼容性认证。安装器针对这四个发行版版本使用该官方仓库；Ubuntu 24.04.1 属于 24.04 LTS。各系统上的实际安装与服务启动仍需实测，不能仅凭文档保证成功。
+- 官方 Linux 构建配置包含 `with_quic` 和 `with_acme`；IP 证书依赖至少 sing-box 1.14.0，参见 [默认构建选项](https://github.com/SagerNet/sing-box/blob/testing/release/DEFAULT_BUILD_TAGS)和 [ACME 文档](https://sing-box.sagernet.org/configuration/shared/certificate-provider/acme/)。软件包能否安装还取决于官方仓库是否提供目标 CPU 架构的软件包。
+
 ## 安装与端口
 
 - sing-box 官方提供 [Debian APT 仓库与 systemd 服务管理说明](https://sing-box.sagernet.org/installation/package-manager/)，应使用官方仓库而不是 Debian 发行版内版本或未经验证的二开程序。运行 `sing-box check` 检查配置，再启动并验证 systemd 服务。
