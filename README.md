@@ -5,14 +5,14 @@
 ## 运行前
 
 1. 确认 VPS 有可直接访问的公网 IPv4，云防火墙和系统防火墙允许 TCP 80、TCP 443、UDP 443；TCP 80 用于证书签发和续期。
-2. 将仓库内容上传到 Gitea 的 `main` 分支。在 VPS 的 SSH 交互终端安装 `curl` 后，以 root 运行（把 `owner` 换成实际用户名，或替换成你的 Gitea 服务器地址）：
+2. 在 VPS 的 SSH 交互终端安装 `curl` 后，以 root 运行。安装脚本从公开仓库 `https://github.com/omvekk/debian-proxy-setup.git` 的 `main` 分支获取：
 
    ```bash
    apt-get update && apt-get install -y curl ca-certificates
-   script=$(curl -fsSL https://gitea.com/owner/debian-proxy-setup/raw/branch/main/install.sh) && bash -c "$script"
+   script=$(curl -fsSL https://raw.githubusercontent.com/omvekk/debian-proxy-setup/main/install.sh) && bash -c "$script"
    ```
 
-   普通用户可将第二行的 `bash -c` 改为 `sudo bash -c`。下载失败时不会执行脚本；仓库需要允许访问原始文件。也可以手动上传脚本后运行 `sudo bash install.sh`。不要用 `curl | bash`，脚本需要读取你的输入。
+   普通用户可将第二行的 `bash -c` 改为 `sudo bash -c`。下载失败时不会执行脚本。也可以克隆该仓库后运行 `sudo bash install.sh`。不要用 `curl | bash`，脚本需要读取你的输入。
 3. 脚本自动检测候选网站并选择 REALITY 目标和 Hysteria2 HTTP/3 伪装网站，无需手动选择；公网 IPv4 自动检测失败时可输入地址。候选网站均不可用时脚本会停止。
 
 脚本安装软件包，检查端口、生成密钥、配置官方 systemd 实例和自动证书，并导出配置。它不修改防火墙，不会覆盖已存在的本脚本配置。失败后请先查看日志和保留文件；不能直接重复安装以免意外覆盖。
